@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axiom X</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- QR Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+<header>
+    <h1>AXIOM <span class="accent">X</span></h1>
+    <p>All-in-One Developer Tools</p>
+</header>
+
+<div class="container">
+
+    <!-- QR Generator -->
+    <div class="card">
+        <h2>QR Generator</h2>
+
+        <input type="text" id="qr-input" placeholder="Enter text or UPI ID">
+        <button onclick="generateQR()" class="btn-neon">Generate QR</button>
+
+        <div id="qr-result-container" class="hidden">
+            <div id="qrcode"></div>
+            <button id="download-qr" class="btn-outline">Download QR</button>
+        </div>
+    </div>
+
+    <!-- Password Generator -->
+    <div class="card">
+        <h2>Password Generator</h2>
+
+        <div class="pw-display">
+            <input type="text" id="pw-output" readonly placeholder="Click Generate">
+            <button onclick="copyToClipboard('pw-output')" class="copy-btn">📋</button>
+        </div>
+
+        <div id="strength-meter">
+            <div id="strength-bar"></div>
+        </div>
+
+        <p id="strength-text">Strength: --</p>
+
+        <div class="options">
+            <label><input type="checkbox" id="up-case" checked> Uppercase</label>
+            <label><input type="checkbox" id="num-case" checked> Numbers</label>
+            <label><input type="checkbox" id="sym-case" checked> Symbols</label>
+        </div>
+
+        <button onclick="generatePassword()" class="btn-neon">Generate Password</button>
+    </div>
+
+    <!-- URL Shortener -->
+    <div class="card">
+        <h2>URL Shortener</h2>
+
+        <input type="url" id="url-input" placeholder="Enter URL">
+        <button onclick="shortenURL()" class="btn-neon">Shorten URL</button>
+
+        <div id="short-result-container" class="hidden">
+            <p id="short-url"></p>
+            <button onclick="copyToClipboard('short-url')" class="btn-outline">Copy</button>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>Created by Adarsh X</p>
+</footer>
+
+<!-- JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
